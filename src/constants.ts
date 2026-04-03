@@ -1,11 +1,11 @@
 import { Product } from "./types";
 
 export const ASSETS = {
-  LOGO: "/asset/logo-removebg-preview.png",
-  HERO_BG: "/asset/parfume-hero.png",
-  PRODUCT_1: "/asset/eclat.png",
-  PRODUCT_2: "/asset/product.png",
-  DESIGN_REF: "/asset/hero.png",
+  LOGO: "/logo-removebg-preview.png",
+  HERO_BG: "/parfume-hero.png",
+  PRODUCT_1: "/eclat.png",
+  PRODUCT_2: "/product.png",
+  DESIGN_REF: "/hero.png",
 };
 
 export const CONFIG = {
