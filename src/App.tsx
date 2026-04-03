@@ -988,7 +988,7 @@ const Story = () => {
             className="relative z-10 aspect-square rounded-2xl overflow-hidden border-2 border-[#D4AF37]/30"
           >
             <img
-              src={ASSETS.HERO_BG}
+              src={ASSETS.DESIGN_REF}
               alt="Proses pembuatan parfum ASantie"
               className="w-full h-full object-cover"
               loading="lazy"
