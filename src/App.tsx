@@ -153,11 +153,23 @@ const Hero = ({
   onStartQuiz: () => void;
 }) => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-[#0A0A0A]">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[800px] h-[300px] md:h-[800px] bg-[#B8005A]/10 rounded-full blur-[80px] md:blur-[120px] z-0" />
+    <section className="relative min-h-[85vh] md:min-h-screen flex items-center justify-center pt-16 md:pt-20 overflow-hidden bg-[#0A0A0A]">
+      {/* Video Background */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover opacity-20 z-0"
+      >
+        <source src={ASSETS.VIDEO_BG} type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/60 via-[#0A0A0A]/40 to-[#0A0A0A] z-0" />
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 items-center gap-12 relative z-10 py-12 md:py-20">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] md:w-[800px] h-[200px] md:h-[800px] bg-[#B8005A]/10 rounded-full blur-[60px] md:blur-[120px] z-[1]" />
+
+      <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-2 items-center gap-6 md:gap-12 relative z-10 py-6 md:py-20">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
@@ -175,12 +187,12 @@ const Hero = ({
                 ASANTIE PERFUME COLLECTION
               </h2>
             </div>
-            <h1 className="font-serif text-4xl md:text-7xl xl:text-8xl mb-8 leading-[1.1] text-white">
+            <h1 className="font-serif text-3xl md:text-7xl xl:text-8xl mb-4 md:mb-8 leading-[1.1] text-white">
               ASANTIE — <br />
               <span className="text-[#B8005A] italic">KEAJAIBAN</span> <br />
               DALAM SETIAP TETES
             </h1>
-            <p className="text-gray-400 text-base md:text-xl mb-12 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+            <p className="text-gray-400 text-sm md:text-xl mb-8 md:mb-12 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
               Temukan Aroma Keanggunan Abadi yang dirancang untuk memancarkan
               aura kemewahan dan kepercayaan diri Anda.
             </p>
@@ -188,13 +200,13 @@ const Hero = ({
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 md:gap-6">
               <button
                 onClick={onExplore}
-                className="w-full sm:w-auto bg-[#D4AF37] text-black px-12 py-4 rounded-sm font-bold tracking-[0.2em] text-xs hover:bg-[#f3e5ab] transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]"
+                className="w-full sm:w-auto bg-[#D4AF37] text-black px-8 md:px-12 py-3 md:py-4 rounded-sm font-bold tracking-[0.2em] text-xs hover:bg-[#f3e5ab] transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]"
               >
                 BELI SEKARANG
               </button>
               <button
                 onClick={onStartQuiz}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#B8005A] text-[#B8005A] px-12 py-4 rounded-sm font-bold tracking-[0.2em] text-xs hover:bg-[#B8005A]/10 transition-all group"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 border border-[#B8005A] text-[#B8005A] px-8 md:px-12 py-3 md:py-4 rounded-sm font-bold tracking-[0.2em] text-xs hover:bg-[#B8005A]/10 transition-all group"
               >
                 <Sparkles
                   size={16}
@@ -210,22 +222,22 @@ const Hero = ({
           initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="relative flex flex-col items-center gap-8 order-1 lg:order-2"
+          className="relative hidden lg:flex flex-col items-center gap-8 order-1 lg:order-2"
         >
           {/* Main Hero Asset (input_file_1.png) */}
-          <div className="relative w-full max-w-[300px] md:max-w-[600px] aspect-square">
+          <div className="relative w-full max-w-[600px] aspect-square mx-auto">
             <img
               src={ASSETS.HERO_BG}
               alt="Asantie Featured Fragrance"
               className="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(184,0,90,0.3)]"
             />
             {/* Decorative Elements */}
-            <div className="absolute -bottom-4 -right-4 w-16 md:w-32 h-16 md:h-32 border-r-2 border-b-2 border-[#D4AF37]/30" />
-            <div className="absolute -top-4 -left-4 w-16 md:w-32 h-16 md:h-32 border-l-2 border-t-2 border-[#B8005A]/30" />
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 border-r-2 border-b-2 border-[#D4AF37]/30" />
+            <div className="absolute -top-4 -left-4 w-32 h-32 border-l-2 border-t-2 border-[#B8005A]/30" />
           </div>
 
           {/* Thumbnails */}
-          <div className="flex gap-3 md:gap-4">
+          <div className="flex gap-4">
             {[ASSETS.PRODUCT_1, ASSETS.PRODUCT_2, ASSETS.HERO_BG].map(
               (img, i) => (
                 <motion.div
@@ -233,7 +245,7 @@ const Hero = ({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + i * 0.1 }}
-                  className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-white/10 overflow-hidden bg-white/5 hover:border-[#D4AF37] transition-colors cursor-pointer"
+                  className="w-16 h-16 rounded-full border border-white/10 overflow-hidden bg-white/5 hover:border-[#D4AF37] transition-colors cursor-pointer"
                 >
                   <img
                     src={img}
@@ -252,10 +264,10 @@ const Hero = ({
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-[#D4AF37] to-transparent" />
-        <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]">
+        <div className="w-[1px] h-8 md:h-12 bg-gradient-to-b from-[#D4AF37] to-transparent" />
+        <span className="text-[8px] md:text-[10px] tracking-[0.3em] text-[#D4AF37]">
           SCROLL
         </span>
       </motion.div>
@@ -278,10 +290,10 @@ const ProductCard = ({
     viewport={{ once: true }}
     whileHover={{ y: -15 }}
     transition={{ duration: 0.5 }}
-    className="group relative bg-[#1A1A1A] border border-white/5 p-6 rounded-2xl overflow-hidden cursor-pointer shadow-2xl"
+    className="group relative bg-[#1A1A1A] border border-white/5 p-3 md:p-6 rounded-xl md:rounded-2xl overflow-hidden cursor-pointer shadow-2xl"
     onClick={onClick}
   >
-    <div className="aspect-[3/4] mb-6 overflow-hidden rounded-xl bg-white/5 relative">
+    <div className="aspect-[3/4] mb-3 md:mb-6 overflow-hidden rounded-lg md:rounded-xl bg-white/5 relative">
       <motion.img
         src={product.image}
         alt={product.name}
@@ -291,25 +303,25 @@ const ProductCard = ({
         loading="lazy"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-widest text-[#D4AF37] border border-[#D4AF37]/30 z-10">
+      <div className="absolute top-2 right-2 md:top-4 md:right-4 bg-black/60 backdrop-blur-md px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[8px] md:text-[10px] tracking-widest text-[#D4AF37] border border-[#D4AF37]/30 z-10">
         {product.category.toUpperCase()}
       </div>
     </div>
     <div className="text-center relative z-10">
-      <h3 className="font-serif text-2xl mb-2 text-[#D4AF37] group-hover:text-white transition-colors">
+      <h3 className="font-serif text-base md:text-2xl mb-1 md:mb-2 text-[#D4AF37] group-hover:text-white transition-colors">
         {product.name}
       </h3>
-      <p className="text-gray-400 text-sm mb-4 italic line-clamp-1 group-hover:text-gray-300 transition-colors">
+      <p className="text-gray-400 text-[10px] md:text-sm mb-2 md:mb-4 italic line-clamp-1 group-hover:text-gray-300 transition-colors">
         {product.description}
       </p>
-      <div className="flex items-center justify-center gap-2 mb-6">
-        <span className="h-[1px] w-4 bg-white/10" />
-        <p className="text-white font-bold tracking-widest">
+      <div className="flex items-center justify-center gap-1 md:gap-2 mb-3 md:mb-6">
+        <span className="h-[1px] w-2 md:w-4 bg-white/10" />
+        <p className="text-white text-xs md:text-base font-bold tracking-wider md:tracking-widest">
           Rp {product.price.toLocaleString()}
         </p>
-        <span className="h-[1px] w-4 bg-white/10" />
+        <span className="h-[1px] w-2 md:w-4 bg-white/10" />
       </div>
-      <button className="w-full py-3 bg-transparent border border-[#B8005A] text-[#B8005A] group-hover:bg-[#B8005A] group-hover:text-white transition-all text-sm font-bold tracking-widest rounded-sm overflow-hidden relative">
+      <button className="w-full py-2 md:py-3 bg-transparent border border-[#B8005A] text-[#B8005A] group-hover:bg-[#B8005A] group-hover:text-white transition-all text-[10px] md:text-sm font-bold tracking-wider md:tracking-widest rounded-sm overflow-hidden relative">
         <span className="relative z-10">LIHAT DETAIL</span>
         <motion.div className="absolute inset-0 bg-[#B8005A] -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
       </button>
@@ -342,37 +354,39 @@ const Collection = ({
   }, [searchQuery, selectedCategory, selectedGender]);
 
   return (
-    <section id="koleksi" className="py-24 px-6 bg-[#0A0A0A]">
+    <section id="koleksi" className="py-12 md:py-24 px-4 md:px-6 bg-[#0A0A0A]">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-[#D4AF37] tracking-[0.3em] text-sm mb-4">
+        <div className="text-center mb-8 md:mb-16">
+          <h2 className="text-[#D4AF37] tracking-[0.3em] text-xs md:text-sm mb-2 md:mb-4">
             SIGNATURE SERIES
           </h2>
-          <h3 className="font-serif text-4xl md:text-6xl mb-8">KOLEKSI KAMI</h3>
+          <h3 className="font-serif text-2xl md:text-6xl mb-6 md:mb-8">
+            KOLEKSI KAMI
+          </h3>
 
           {/* Search & Filter UI */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 max-w-4xl mx-auto mt-12 bg-[#151515] p-6 rounded-xl border border-white/5">
-            <div className="relative flex-1 w-full">
+          <div className="flex flex-col gap-3 md:gap-6 md:flex-row items-stretch md:items-center justify-center max-w-4xl mx-auto mt-6 md:mt-12 bg-[#151515] p-4 md:p-6 rounded-xl border border-white/5">
+            <div className="relative w-full md:flex-1">
               <Search
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
-                size={18}
+                className="absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-gray-500"
+                size={16}
               />
               <input
                 type="text"
-                placeholder="Cari parfum impian Anda..."
-                className="w-full bg-black/40 border border-white/10 rounded-lg py-3 pl-12 pr-4 text-sm focus:outline-none focus:border-[#D4AF37] transition-colors"
+                placeholder="Cari parfum..."
+                className="w-full bg-black/40 border border-white/10 rounded-lg py-2.5 md:py-3 pl-10 md:pl-12 pr-4 text-xs md:text-sm focus:outline-none focus:border-[#D4AF37] transition-colors"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 w-full md:w-auto">
-              <div className="flex items-center gap-2 text-xs tracking-widest text-gray-400">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 md:gap-4 w-full md:w-auto">
+              <div className="hidden md:flex items-center gap-2 text-xs tracking-widest text-gray-400">
                 <Filter size={14} /> FILTER:
               </div>
-              <div className="flex gap-2 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
                 <select
-                  className="flex-1 sm:flex-none bg-black/40 border border-white/10 rounded-lg py-3 px-4 text-xs tracking-widest focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full sm:w-auto bg-black/40 border border-white/10 rounded-lg py-2.5 md:py-3 px-3 md:px-4 text-[10px] md:text-xs tracking-widest focus:outline-none focus:border-[#D4AF37]"
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value as any)}
                 >
@@ -384,7 +398,7 @@ const Collection = ({
                   <option value="Citrus">CITRUS</option>
                 </select>
                 <select
-                  className="flex-1 sm:flex-none bg-black/40 border border-white/10 rounded-lg py-3 px-4 text-xs tracking-widest focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full sm:w-auto bg-black/40 border border-white/10 rounded-lg py-2.5 md:py-3 px-3 md:px-4 text-[10px] md:text-xs tracking-widest focus:outline-none focus:border-[#D4AF37]"
                   value={selectedGender}
                   onChange={(e) => setSelectedGender(e.target.value as any)}
                 >
@@ -398,7 +412,7 @@ const Collection = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-10">
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((p) => (
               <ProductCard
@@ -460,8 +474,10 @@ const CartDrawer = ({
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
             className="fixed top-0 right-0 h-full w-full max-w-md bg-[#0F0F0F] z-[70] shadow-2xl flex flex-col"
           >
-            <div className="p-6 border-b border-white/5 flex justify-between items-center">
-              <h3 className="font-serif text-2xl tracking-wide">KERANJANG</h3>
+            <div className="p-4 md:p-6 border-b border-white/5 flex justify-between items-center">
+              <h3 className="font-serif text-xl md:text-2xl tracking-wide">
+                KERANJANG
+              </h3>
               <button
                 onClick={onClose}
                 className="p-2 hover:bg-white/5 rounded-full transition-colors"
@@ -470,7 +486,7 @@ const CartDrawer = ({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6">
               {cart.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center gap-4">
                   <ShoppingBag size={48} className="text-gray-700" />
@@ -552,18 +568,18 @@ const CartDrawer = ({
             </div>
 
             {cart.length > 0 && (
-              <div className="p-6 border-t border-white/5 bg-black/40">
-                <div className="flex justify-between items-center mb-6">
-                  <span className="text-gray-400 text-xs tracking-widest">
+              <div className="p-4 md:p-6 border-t border-white/5 bg-black/40">
+                <div className="flex justify-between items-center mb-4 md:mb-6">
+                  <span className="text-gray-400 text-[10px] md:text-xs tracking-widest">
                     TOTAL
                   </span>
-                  <span className="text-xl font-bold text-[#D4AF37]">
+                  <span className="text-lg md:text-xl font-bold text-[#D4AF37]">
                     Rp {total.toLocaleString()}
                   </span>
                 </div>
                 <button
                   onClick={onCheckout}
-                  className="w-full py-4 bg-[#D4AF37] text-black font-bold tracking-[0.3em] text-xs hover:bg-[#f3e5ab] transition-all"
+                  className="w-full py-3 md:py-4 bg-[#D4AF37] text-black font-bold tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-xs hover:bg-[#f3e5ab] transition-all"
                 >
                   CHECKOUT SEKARANG
                 </button>
@@ -625,50 +641,50 @@ const Checkout = ({
   };
 
   return (
-    <div className="pt-32 pb-24 px-6 bg-[#0A0A0A] min-h-screen">
+    <div className="pt-24 pb-16 px-4 md:pt-32 md:pb-24 md:px-6 bg-[#0A0A0A] min-h-screen">
       <div className="max-w-5xl mx-auto">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-12"
+          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-6 md:mb-12"
         >
           <ChevronLeft size={18} /> KEMBALI
         </button>
 
-        <h1 className="font-serif text-4xl md:text-6xl mb-12 text-white text-center">
+        <h1 className="font-serif text-3xl md:text-4xl lg:text-6xl mb-6 md:mb-12 text-white text-center">
           CHECKOUT
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-12">
           <div className="lg:col-span-2 space-y-8">
-            <div className="bg-[#0F0F0F] border border-white/5 rounded-2xl p-8">
-              <h3 className="text-xs tracking-[0.3em] font-bold text-white mb-8 border-b border-white/5 pb-4">
+            <div className="bg-[#0F0F0F] border border-white/5 rounded-xl md:rounded-2xl p-4 md:p-8">
+              <h3 className="text-[10px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] font-bold text-white mb-4 md:mb-8 border-b border-white/5 pb-3 md:pb-4">
                 RINGKASAN PESANAN
               </h3>
-              <div className="space-y-6">
+              <div className="space-y-4 md:space-y-6">
                 {cart.map((item) => (
                   <div
                     key={item.product.id}
                     className="flex justify-between items-center"
                   >
-                    <div className="flex gap-4 items-center">
-                      <div className="w-16 h-20 bg-white/5 rounded-lg overflow-hidden">
+                    <div className="flex gap-3 md:gap-4 items-center">
+                      <div className="w-12 h-16 md:w-16 md:h-20 bg-white/5 rounded-lg overflow-hidden flex-shrink-0">
                         <img
                           src={item.product.image}
                           alt={item.product.name}
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <div>
-                        <h4 className="text-sm font-bold tracking-widest">
+                      <div className="min-w-0">
+                        <h4 className="text-[10px] md:text-sm font-bold tracking-wider md:tracking-widest truncate">
                           {item.product.name}
                         </h4>
-                        <p className="text-[10px] text-gray-500 tracking-widest">
+                        <p className="text-[9px] md:text-[10px] text-gray-500 tracking-widest">
                           {item.quantity}x @ Rp{" "}
                           {item.product.price.toLocaleString()}
                         </p>
                       </div>
                     </div>
-                    <p className="text-sm font-bold text-white">
+                    <p className="text-[10px] md:text-sm font-bold text-white flex-shrink-0">
                       Rp {(item.product.price * item.quantity).toLocaleString()}
                     </p>
                   </div>
@@ -676,8 +692,8 @@ const Checkout = ({
               </div>
             </div>
 
-            <div className="bg-[#0F0F0F] border border-white/5 rounded-2xl p-8">
-              <h3 className="text-xs tracking-[0.3em] font-bold text-white mb-6 flex items-center gap-2">
+            <div className="bg-[#0F0F0F] border border-white/5 rounded-xl md:rounded-2xl p-4 md:p-8">
+              <h3 className="text-[10px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] font-bold text-white mb-4 md:mb-6 flex items-center gap-2">
                 <Tag size={14} className="text-[#D4AF37]" /> KODE REFERRAL
               </h3>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -686,11 +702,11 @@ const Checkout = ({
                   placeholder="Masukkan kode (Contoh: ASANTIE10)"
                   value={referralCode}
                   onChange={(e) => setReferralCode(e.target.value)}
-                  className="bg-white/5 border border-white/10 px-4 py-3 text-sm w-full focus:outline-none focus:border-[#D4AF37] text-white"
+                  className="bg-white/5 border border-white/10 px-3 md:px-4 py-2.5 md:py-3 text-xs md:text-sm w-full focus:outline-none focus:border-[#D4AF37] text-white"
                 />
                 <button
                   onClick={handleApplyReferral}
-                  className="bg-white/10 text-white px-6 py-3 text-xs font-bold tracking-widest hover:bg-white/20 transition-colors whitespace-nowrap"
+                  className="bg-white/10 text-white px-4 md:px-6 py-2.5 md:py-3 text-[10px] md:text-xs font-bold tracking-wider md:tracking-widest hover:bg-white/20 transition-colors whitespace-nowrap"
                 >
                   TERAPKAN
                 </button>
@@ -704,11 +720,11 @@ const Checkout = ({
           </div>
 
           <div className="lg:col-span-1">
-            <div className="bg-[#151515] border border-[#D4AF37]/20 rounded-2xl p-8 sticky top-32">
-              <h3 className="text-xs tracking-[0.3em] font-bold text-white mb-8">
+            <div className="bg-[#151515] border border-[#D4AF37]/20 rounded-xl md:rounded-2xl p-4 md:p-8 sticky top-24 md:top-32">
+              <h3 className="text-[10px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] font-bold text-white mb-4 md:mb-8">
                 TOTAL PEMBAYARAN
               </h3>
-              <div className="space-y-4 mb-8">
+              <div className="space-y-3 md:space-y-4 mb-6 md:mb-8">
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-500">Subtotal</span>
                   <span className="text-white">
@@ -727,11 +743,11 @@ const Checkout = ({
                   <span className="text-gray-500">Pengiriman</span>
                   <span className="text-white">GRATIS</span>
                 </div>
-                <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                  <span className="text-white font-bold tracking-widest">
+                <div className="pt-3 md:pt-4 border-t border-white/10 flex justify-between items-center">
+                  <span className="text-white font-bold tracking-wider md:tracking-widest text-xs md:text-sm">
                     TOTAL
                   </span>
-                  <span className="text-2xl font-bold text-[#D4AF37]">
+                  <span className="text-xl md:text-2xl font-bold text-[#D4AF37]">
                     Rp {total.toLocaleString()}
                   </span>
                 </div>
@@ -739,11 +755,11 @@ const Checkout = ({
 
               <button
                 onClick={handleWhatsAppCheckout}
-                className="w-full py-5 bg-[#D4AF37] text-black font-bold tracking-[0.2em] text-xs hover:bg-[#f3e5ab] transition-all flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(212,175,55,0.2)]"
+                className="w-full py-3.5 md:py-5 bg-[#D4AF37] text-black font-bold tracking-[0.15em] md:tracking-[0.2em] text-[10px] md:text-xs hover:bg-[#f3e5ab] transition-all flex items-center justify-center gap-2 md:gap-3 shadow-[0_0_30px_rgba(212,175,55,0.2)]"
               >
                 KONFIRMASI VIA WHATSAPP
               </button>
-              <p className="text-[9px] text-gray-600 text-center mt-6 leading-relaxed">
+              <p className="text-[8px] md:text-[9px] text-gray-600 text-center mt-4 md:mt-6 leading-relaxed">
                 Dengan mengklik tombol di atas, Anda akan diarahkan ke WhatsApp
                 untuk menyelesaikan pembayaran.
               </p>
@@ -771,16 +787,16 @@ const ProductDetail = ({
   }, [product]);
 
   return (
-    <div className="pt-32 pb-24 px-6 bg-[#0A0A0A] min-h-screen">
+    <div className="pt-24 pb-16 px-4 md:pt-32 md:pb-24 md:px-6 bg-[#0A0A0A] min-h-screen">
       <div className="max-w-7xl mx-auto">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-12"
+          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-6 md:mb-12"
         >
           <ChevronLeft size={18} /> KEMBALI KE KOLEKSI
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
           {/* Product Images */}
           <motion.div
             initial={{ opacity: 0, x: -50, scale: 0.95 }}
@@ -788,7 +804,7 @@ const ProductDetail = ({
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-6"
           >
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-[#151515] border border-white/5 relative group shadow-2xl">
+            <div className="aspect-[3/4] md:aspect-[4/5] rounded-2xl md:rounded-3xl overflow-hidden bg-[#151515] border border-white/5 relative group shadow-2xl">
               <motion.img
                 src={product.image}
                 alt={product.name}
@@ -807,44 +823,44 @@ const ProductDetail = ({
             animate={{ opacity: 1, x: 0 }}
             className="flex flex-col"
           >
-            <div className="flex items-center gap-4 mb-6">
-              <span className="bg-[#B8005A]/20 text-[#B8005A] px-4 py-1 rounded-full text-[10px] tracking-[0.2em] font-bold border border-[#B8005A]/30">
+            <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
+              <span className="bg-[#B8005A]/20 text-[#B8005A] px-3 md:px-4 py-1 rounded-full text-[8px] md:text-[10px] tracking-[0.15em] md:tracking-[0.2em] font-bold border border-[#B8005A]/30">
                 {product.collection.toUpperCase()}
               </span>
-              <span className="text-gray-500 text-[10px] tracking-[0.2em]">
+              <span className="text-gray-500 text-[8px] md:text-[10px] tracking-[0.15em] md:tracking-[0.2em]">
                 {product.gender.toUpperCase()}
               </span>
             </div>
 
-            <h1 className="font-serif text-5xl md:text-7xl mb-4 text-white">
+            <h1 className="font-serif text-3xl md:text-5xl lg:text-7xl mb-3 md:mb-4 text-white">
               {product.name}
             </h1>
-            <div className="flex items-center gap-2 mb-8">
+            <div className="flex items-center gap-2 mb-4 md:mb-8">
               <div className="flex">
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
-                    size={14}
+                    size={12}
                     fill={i < 4 ? "#D4AF37" : "transparent"}
                     color="#D4AF37"
                   />
                 ))}
               </div>
-              <span className="text-xs text-gray-500 tracking-widest">
+              <span className="text-[10px] md:text-xs text-gray-500 tracking-widest">
                 ({product.reviews.length} ULASAN)
               </span>
             </div>
 
-            <p className="text-3xl font-bold text-[#D4AF37] mb-8 tracking-widest">
+            <p className="text-xl md:text-3xl font-bold text-[#D4AF37] mb-4 md:mb-8 tracking-wider md:tracking-widest">
               Rp {product.price.toLocaleString()}
             </p>
 
-            <p className="text-gray-300 text-lg mb-12 leading-relaxed font-light">
+            <p className="text-gray-300 text-sm md:text-lg mb-8 md:mb-12 leading-relaxed font-light">
               {product.longDescription}
             </p>
 
             {/* Scent Notes */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+            <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8 md:mb-12">
               {[
                 { icon: Wind, label: "TOP NOTES", value: product.notes.top },
                 {
@@ -859,29 +875,31 @@ const ProductDetail = ({
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 + i * 0.1 }}
-                  className="bg-[#151515] p-4 rounded-xl border border-white/5 text-center hover:border-[#D4AF37]/50 transition-colors group"
+                  className="bg-[#151515] p-2.5 md:p-4 rounded-lg md:rounded-xl border border-white/5 text-center hover:border-[#D4AF37]/50 transition-colors group"
                 >
                   <note.icon
-                    size={20}
-                    className="mx-auto mb-2 text-[#D4AF37] group-hover:scale-125 transition-transform"
+                    size={16}
+                    className="mx-auto mb-1 md:mb-2 text-[#D4AF37] group-hover:scale-125 transition-transform"
                   />
-                  <p className="text-[10px] text-gray-500 tracking-widest mb-1">
+                  <p className="text-[8px] md:text-[10px] text-gray-500 tracking-wider md:tracking-widest mb-0.5 md:mb-1">
                     {note.label}
                   </p>
-                  <p className="text-xs font-medium">{note.value}</p>
+                  <p className="text-[10px] md:text-xs font-medium">
+                    {note.value}
+                  </p>
                 </motion.div>
               ))}
             </div>
 
-            <div className="mb-12">
-              <h4 className="text-xs tracking-[0.3em] font-bold text-white mb-4">
+            <div className="mb-8 md:mb-12">
+              <h4 className="text-[10px] md:text-xs tracking-[0.2em] md:tracking-[0.3em] font-bold text-white mb-3 md:mb-4">
                 BAHAN UTAMA
               </h4>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 md:gap-2">
                 {product.ingredients.map((ing, i) => (
                   <span
                     key={i}
-                    className="bg-white/5 border border-white/10 px-3 py-1 rounded-md text-[10px] text-gray-400 tracking-widest"
+                    className="bg-white/5 border border-white/10 px-2 md:px-3 py-0.5 md:py-1 rounded-md text-[8px] md:text-[10px] text-gray-400 tracking-wider md:tracking-widest"
                   >
                     {ing.toUpperCase()}
                   </span>
@@ -891,7 +909,7 @@ const ProductDetail = ({
 
             <button
               onClick={() => onAddToCart(product)}
-              className="w-full py-5 bg-[#D4AF37] text-black font-bold tracking-[0.3em] hover:bg-[#f3e5ab] transition-all transform hover:scale-[1.02] mb-6"
+              className="w-full py-3.5 md:py-5 bg-[#D4AF37] text-black font-bold tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-sm hover:bg-[#f3e5ab] transition-all transform hover:scale-[1.02] mb-4 md:mb-6"
             >
               TAMBAH KE KERANJANG
             </button>
@@ -899,7 +917,7 @@ const ProductDetail = ({
               onClick={() => {
                 onAddToCart(product);
               }}
-              className="w-full py-5 bg-transparent border border-white/20 text-white font-bold tracking-[0.3em] hover:bg-white/5 transition-all"
+              className="w-full py-3.5 md:py-5 bg-transparent border border-white/20 text-white font-bold tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-sm hover:bg-white/5 transition-all"
             >
               BELI SEKARANG
             </button>
@@ -907,23 +925,23 @@ const ProductDetail = ({
         </div>
 
         {/* Reviews Section */}
-        <div className="mt-32 border-t border-white/5 pt-24">
-          <h3 className="font-serif text-4xl mb-16 text-center">
+        <div className="mt-16 md:mt-32 border-t border-white/5 pt-12 md:pt-24">
+          <h3 className="font-serif text-2xl md:text-4xl mb-8 md:mb-16 text-center">
             ULASAN PELANGGAN
           </h3>
           {product.reviews.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
               {product.reviews.map((rev) => (
                 <div
                   key={rev.id}
-                  className="bg-[#151515] p-8 rounded-2xl border border-white/5"
+                  className="bg-[#151515] p-4 md:p-8 rounded-xl md:rounded-2xl border border-white/5"
                 >
-                  <div className="flex justify-between items-start mb-4">
+                  <div className="flex justify-between items-start mb-3 md:mb-4">
                     <div>
-                      <h5 className="font-bold tracking-widest text-[#D4AF37] mb-1">
+                      <h5 className="font-bold tracking-wider md:tracking-widest text-[#D4AF37] mb-1 text-xs md:text-sm">
                         {rev.user.toUpperCase()}
                       </h5>
-                      <p className="text-[10px] text-gray-600 tracking-widest">
+                      <p className="text-[9px] md:text-[10px] text-gray-600 tracking-widest">
                         {rev.date}
                       </p>
                     </div>
@@ -938,7 +956,7 @@ const ProductDetail = ({
                       ))}
                     </div>
                   </div>
-                  <p className="text-gray-400 text-sm italic leading-relaxed">
+                  <p className="text-gray-400 text-xs md:text-sm italic leading-relaxed">
                     "{rev.comment}"
                   </p>
                 </div>
@@ -952,11 +970,11 @@ const ProductDetail = ({
         </div>
 
         {/* Related Products */}
-        <div className="mt-32">
-          <h3 className="font-serif text-4xl mb-16 text-center">
+        <div className="mt-16 md:mt-32">
+          <h3 className="font-serif text-2xl md:text-4xl mb-8 md:mb-16 text-center">
             PRODUK TERKAIT
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-10">
             {PRODUCTS.filter((p) => p.id !== product.id)
               .slice(0, 3)
               .map((p) => (
@@ -1259,11 +1277,11 @@ const FragranceQuiz = ({
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24 px-6 flex items-center justify-center bg-[#0A0A0A]">
+    <div className="min-h-screen pt-24 pb-16 px-4 md:pt-32 md:pb-24 md:px-6 flex items-center justify-center bg-[#0A0A0A]">
       <div className="max-w-2xl w-full">
         <button
           onClick={onBack}
-          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-12"
+          className="flex items-center gap-2 text-[#D4AF37] hover:gap-4 transition-all tracking-widest text-xs font-bold mb-6 md:mb-12"
         >
           <ChevronLeft size={18} /> KEMBALI
         </button>
@@ -1273,7 +1291,7 @@ const FragranceQuiz = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="bg-[#0F0F0F] border border-white/5 p-8 md:p-12 rounded-3xl relative overflow-hidden"
+          className="bg-[#0F0F0F] border border-white/5 p-5 md:p-8 lg:p-12 rounded-2xl md:rounded-3xl relative overflow-hidden"
         >
           {/* Progress Bar */}
           <div className="absolute top-0 left-0 w-full h-1 bg-white/5">
@@ -1284,24 +1302,24 @@ const FragranceQuiz = ({
             />
           </div>
 
-          <p className="text-[#D4AF37] text-[10px] tracking-[0.3em] font-bold mb-4">
+          <p className="text-[#D4AF37] text-[9px] md:text-[10px] tracking-[0.2em] md:tracking-[0.3em] font-bold mb-3 md:mb-4">
             PERTANYAAN {step + 1} DARI {questions.length}
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl text-white mb-12">
+          <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl text-white mb-6 md:mb-12">
             {questions[step].question}
           </h2>
 
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-3 md:gap-4">
             {questions[step].options.map((opt) => (
               <button
                 key={opt.value}
                 onClick={() => handleAnswer(opt.value)}
-                className="flex items-center gap-6 p-6 bg-white/5 border border-white/10 rounded-2xl hover:border-[#D4AF37] hover:bg-white/10 transition-all text-left group"
+                className="flex items-center gap-4 md:gap-6 p-4 md:p-6 bg-white/5 border border-white/10 rounded-xl md:rounded-2xl hover:border-[#D4AF37] hover:bg-white/10 transition-all text-left group"
               >
-                <span className="text-3xl group-hover:scale-125 transition-transform">
+                <span className="text-2xl md:text-3xl group-hover:scale-125 transition-transform">
                   {opt.icon}
                 </span>
-                <span className="text-sm font-bold tracking-widest text-white">
+                <span className="text-xs md:text-sm font-bold tracking-wider md:tracking-widest text-white">
                   {opt.label}
                 </span>
               </button>

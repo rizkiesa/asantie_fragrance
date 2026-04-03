@@ -2,6 +2,7 @@ import { Product } from "./types";
 
 export const ASSETS = {
   LOGO: "/logo-removebg-preview.png",
+  VIDEO_BG: "/ASMR.mp4",
   HERO_BG: "/parfume-hero.png",
   PRODUCT_1: "/eclat.png",
   PRODUCT_2: "/product.png",
